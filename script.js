@@ -71,8 +71,8 @@ const state = {lang: savedLanguage === 'zh' ? 'zh' : 'en', filter: 'all'};
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const authorLine = pub => pub.authors.split(', ').map(name => {
  const dictionary = copy[state.lang];
- const equalMark = pub.coFirstAuthors?.includes(name) ? `<sup class="corresponding-mark" aria-label="${dictionary.coFirst}" title="${dictionary.coFirst}">†</sup>` : '';
- const correspondingMark = name === 'Yibo Zhang' && pub.corresponding ? `<sup class="corresponding-mark" aria-label="${dictionary.corresponding}" title="${dictionary.corresponding}">*</sup>` : '';
+ const equalMark = pub.coFirstAuthors?.includes(name) ? `<sup class="corresponding-mark" role="img" tabindex="0" aria-label="${dictionary.coFirst}">†</sup>` : '';
+ const correspondingMark = name === 'Yibo Zhang' && pub.corresponding ? `<sup class="corresponding-mark" role="img" tabindex="0" aria-label="${dictionary.corresponding}">*</sup>` : '';
  const author = `${escapeHtml(name)}${equalMark}${correspondingMark}`;
  return name === 'Yibo Zhang' ? `<strong>${author}</strong>` : author;
 }).join(', ');
