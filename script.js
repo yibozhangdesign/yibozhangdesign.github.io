@@ -2,7 +2,7 @@ const copy = {
 en: {
 jd:'JD · Fortune Global 500',designIntern:'Design Intern',uxIntern:'UI/UX Design Intern',funding:'Funding',csc:'China Scholarship Council (CSC)',cscProgram:'CSC-funded doctoral scholarship',
 viewPhoto:'View full-size photo',
-corresponding:'Corresponding author',authorLegend:'* Corresponding author',bestPaper:'Best Paper Award',readPaper:'Read paper',
+corresponding:'Corresponding author',coFirst:'Co-first author',authorLegend:'† Co-first authors (equal contribution) · * Corresponding author',bestPaper:'Best Paper Award',readPaper:'Read paper',
 about:'About', publications:'Publications', news:'News', service:'Academic service', skip:'Skip to content', menu:'Menu',
 affiliation:'Ph.D. Candidate in Visual Design · Yonsei University',
 bioLead:'I am a Ph.D. candidate in Visual Design at Yonsei University, based in Seoul, South Korea.',
@@ -15,7 +15,7 @@ honor1:'National Bronze Award · China International College Students’ Interne
 zh: {
 jd:'京东 · 世界 500 强',designIntern:'设计实习生',uxIntern:'UI/UX 设计实习生',funding:'资助',csc:'国家留学基金管理委员会（CSC）',cscProgram:'国家建设高水平公派博士研究生',
 viewPhoto:'查看大图',
-corresponding:'通讯作者',authorLegend:'* 通讯作者',bestPaper:'最佳论文奖',readPaper:'阅读论文',
+corresponding:'通讯作者',coFirst:'共同第一作者',authorLegend:'† 共同第一作者（同等贡献） · * 通讯作者',bestPaper:'最佳论文奖',readPaper:'阅读论文',
 about:'关于',publications:'论文',news:'动态',service:'学术服务',skip:'跳转到正文',menu:'菜单',affiliation:'视觉设计博士候选人 · 延世大学',
 bioLead:'我目前是延世大学视觉设计的博士候选人，生活与研究于韩国首尔。',
 bioBody:'我的研究关注交互系统如何塑造人与人工智能、人与生命世界之间的关系。我结合以人为本的研究、原型实践与设计，探索日常体验中的信任、文化与包容性。博士研究由 CSC 资助。',
@@ -27,6 +27,7 @@ honor1:'中国国际大学生“互联网+”创新创业大赛 · 全国铜奖 
 };
 
 const publications = [
+  {year:2026,title:"Beyond Digital Representation: LLM-Assisted Human–AI Collaborative Design for Emotional Experience in Architectural Heritage",authors:"Jianghuai Shao, Yibo Zhang, Pengjun Wu",venue:"Buildings, 16(23), 4722",href:"https://doi.org/10.3390/buildings16234722",coFirstAuthors:["Jianghuai Shao","Yibo Zhang"]},
   {"year": 2026, "title": "Operational Fluency and Emotional Legibility: A Layered Account of Affective Self-Report by Older Adults", "authors": "Xiaoyu Ren, Yifan Liu, Ting Tian, Yuxin Shang, Yibo Zhang", "venue": "Multimodal Technologies and Interaction, 10(11), 110", "href": "https://doi.org/10.3390/mti10110110", "corresponding": true},
   {year:2026,title:"From Daytime Diary to Nighttime Deactivation: Designing a Diary-Grounded LLM Sleep Companion for Young Adults",authors:"Yibo Zhang, Xiaoyu Ren",venue:"UbiComp / ISWC 2026"},
   {year:2026,title:"Developing a Framework for Mapping Plant Traits to Human Personality in Plant-Based Chatbots",authors:"Yibo Zhang, Young-ae Hahn",venue:"KSDS Spring International Conference",href:"https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12879217"},
@@ -68,7 +69,13 @@ let savedLanguage;
 try { savedLanguage = localStorage.getItem('yibo-lang'); } catch (_) {}
 const state = {lang: savedLanguage === 'zh' ? 'zh' : 'en', filter: 'all'};
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const authorLine = pub => escapeHtml(pub.authors).replace(/Yibo Zhang/g, `<strong>Yibo Zhang${pub.corresponding ? `<sup class="corresponding-mark" aria-label="${copy[state.lang].corresponding}" title="${copy[state.lang].corresponding}">*</sup>` : ''}</strong>`);
+const authorLine = pub => pub.authors.split(', ').map(name => {
+ const dictionary = copy[state.lang];
+ const equalMark = pub.coFirstAuthors?.includes(name) ? `<sup class="corresponding-mark" aria-label="${dictionary.coFirst}" title="${dictionary.coFirst}">†</sup>` : '';
+ const correspondingMark = name === 'Yibo Zhang' && pub.corresponding ? `<sup class="corresponding-mark" aria-label="${dictionary.corresponding}" title="${dictionary.corresponding}">*</sup>` : '';
+ const author = `${escapeHtml(name)}${equalMark}${correspondingMark}`;
+ return name === 'Yibo Zhang' ? `<strong>${author}</strong>` : author;
+}).join(', ');
 function renderPublications() {
  const list = document.getElementById('publication-list');
  if (!list) return;
