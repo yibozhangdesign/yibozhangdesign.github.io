@@ -27,7 +27,7 @@ honor1:'中国国际大学生“互联网+”创新创业大赛 · 全国铜奖 
 };
 
 const publications = [
-  {"year": 2026, "title": "A Study of Personality, Roles, and Language Habits Expected of Plant Chatbots by Korean Users", "authors": "Yibo Zhang, Youngae Hahn", "venue": "KSDS Fall International Conference 2026", "conferenceHref": "https://design-science.or.kr/conference/ksds26f", "presentation": "poster"},
+  {"year": 2026, "title": "A Study of Personality, Roles, and Language Habits Expected of Plant Chatbots by Korean Users", "authors": "Yibo Zhang, Youngae Hahn", "venue": "KSDS Fall International Conference 2026", "href": "https://online.fliphtml5.com/plokm/wmol/#p=325", "presentation": "poster"},
   {year:2026,title:"Beyond Digital Representation: LLM-Assisted Human–AI Collaborative Design for Emotional Experience in Architectural Heritage",authors:"Jianghuai Shao, Yibo Zhang, Pengjun Wu",venue:"Buildings, 16(23), 4722",href:"https://doi.org/10.3390/buildings16234722",coFirstAuthors:["Jianghuai Shao","Yibo Zhang"]},
   {"year": 2026, "title": "Operational Fluency and Emotional Legibility: A Layered Account of Affective Self-Report by Older Adults", "authors": "Xiaoyu Ren, Yifan Liu, Ting Tian, Yuxin Shang, Yibo Zhang", "venue": "Multimodal Technologies and Interaction, 10(11), 110", "href": "https://doi.org/10.3390/mti10110110", "corresponding": true},
   {year:2026,title:"From Daytime Diary to Nighttime Deactivation: Designing a Diary-Grounded LLM Sleep Companion for Young Adults",authors:"Yibo Zhang, Xiaoyu Ren",venue:"UbiComp / ISWC 2026"},
