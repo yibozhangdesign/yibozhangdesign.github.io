@@ -13,3 +13,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .news-gallery-four{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px}.news-gallery-four .news-photo:first-child{grid-column:auto}.news-gallery-four .news-photo img{max-height:none;object-fit:initial}
+
+.news-gallery-six{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;gap:18px 12px}.news-gallery-six .news-photo:first-child{grid-column:auto}.news-gallery-six .news-photo img{max-height:none;object-fit:initial}
